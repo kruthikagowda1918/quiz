@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Result</h1>
+
+        <h2>Student Details</h2>
+        <p><strong>Name:</strong> {{ student.get("name", "") }}</p>
+        <p><strong>Email:</strong> {{ student.get("email", "") }}</p>
+        <p><strong>Semester:</strong> {{ student.get("semester", "") }}</p>
+        <p><strong>Section:</strong> {{ student.get("section", "") }}</p>
+
+        <h2>Score Summary</h2>
+        <p><strong>Total Questions:</strong> {{ total }}</p>
+        <p><strong>Attempted:</strong> {{ attempted }}</p>
+        <p><strong>Correct:</strong> {{ correct }}</p>
+        <p><strong>Wrong:</strong> {{ wrong }}</p>
+        <p><strong>Unanswered:</strong> {{ unanswered }}</p>
+        <p><strong>Score:</strong> {{ score }} / {{ total }}</p>
+
+        <a href="/login">Take Another Quiz</a>
+    </div>
+</body>
+</html>

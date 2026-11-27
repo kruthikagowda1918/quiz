@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBMS Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>DBMS Quiz</h1>
+        <p>Choose one answer for each question. You may leave questions unanswered.</p>
+
+        <form action="/submit" method="POST">
+            {% for question in questions %}
+                {% set qnum = loop.index %}
+
+                <div class="question">
+                    <p><strong>{{ qnum }}. {{ question.question }}</strong></p>
+
+                    {% for option in question.options %}
+                        <label>
+                            <input
+                                type="radio"
+                                name="q{{ qnum }}"
+                                value="{{ ['a', 'b', 'c', 'd'][loop.index0] }}"
+                            >
+                            {{ option }}
+                        </label>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit">Submit Quiz</button>
+        </form>
+    </div>
+</body>
+</html>
